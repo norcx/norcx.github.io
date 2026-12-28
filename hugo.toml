@@ -1,0 +1,24 @@
+baseURL = 'https://norcx.github.io/'
+languageCode = 'en-us'
+title = 'Resume'
+theme = "PaperMod"
+author = 'norcx'
+[[menu.main]]
+  identifier = "publications"
+  name = "Publications"
+  url = "/publications/"
+  weight = 20
+[params]
+  author = "Chunyu Luo"
+  [params.profileMode]
+    enabled = true
+    title = "Chunyu Luo"
+    subtitle = "Exploring Deep Learning on Graph-Structured Data."
+
+    [[params.profileMode.buttons]]
+      name = "Publications"
+      url = "/publications/"
+
+    [[params.profileMode.buttons]]
+      name = "Blogs"
+      url = "/posts/"

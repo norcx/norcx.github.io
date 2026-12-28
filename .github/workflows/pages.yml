@@ -1,0 +1,53 @@
+name: Publish Hugo site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/configure-pages@v6
+      - name: Install Hugo Extended
+        env:
+          HUGO_VERSION: 0.149.1
+          HUGO_SHA256: 8e61340fb84cd031097d2cfd4233ad9077576975a4ce0189e5ba1120e3cad553
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" -o hugo.tar.gz
+          echo "$HUGO_SHA256  hugo.tar.gz" | sha256sum --check
+          tar -xzf hugo.tar.gz hugo
+      - name: Build website
+        run: |
+          "$RUNNER_TEMP/hugo" --minify
+          test -s public/index.html
+          test -s public/publications/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
