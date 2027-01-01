@@ -92,6 +92,8 @@ body:has(.academic.home) .logo > a { display: none; }
 .entry-line > span { white-space: nowrap; }
 .entry-line small { margin-top: 1px; }
 .entry-line + .entry-line { margin-top: 12px; }
+.home .service { font-size: 15px; }
+.home .service span { display: inline-block; }
 @media (max-width: 720px) {
   .intro { grid-template-columns: 1fr min(41%, 180px); row-gap: 8px; }
   .reward-landscape { grid-row: 1; }
