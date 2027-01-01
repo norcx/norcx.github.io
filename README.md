@@ -11,7 +11,10 @@ git submodule update --init --recursive
 hugo server
 ```
 
-Edit the profile in `hugo.toml` and pages in `content/`. Put public downloads in `static/`.
+Edit the bio and news in `content/_index.md`.
+Use `YYYY-MM` for each news item.
+Both the home page and the publications page read `data/publications.yaml`.
+Keep blog posts in `content/posts/` and public downloads in `static/`.
 
 ## Publish
 

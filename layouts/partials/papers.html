@@ -1,0 +1,36 @@
+{{ $showFigures := not .IsHome }}
+<div class="papers">
+  {{ range site.Data.publications }}
+    <article class="paper">
+      {{ if and $showFigures .figure }}
+        <button class="diagram" type="button" aria-label="{{ .replay }}" data-sketch="{{ .figure }}">
+          <svg viewBox="0 0 172 106" aria-hidden="true"></svg>
+          <span aria-hidden="true">↻</span>
+        </button>
+      {{ end }}
+      <div>
+        <h3>{{ .title }}</h3>
+        <p class="authors">
+          {{- $equal := .equal -}}
+          {{- range $i, $author := .authors -}}
+            {{- if $i }}, {{ end -}}
+            <span class="author">{{ if eq $author site.Params.author }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}</span>
+            {{- if in $equal $author }}*{{ end -}}
+          {{- end -}}
+        </p>
+        <p class="venue">{{ .venue }}{{ with .status }} · {{ . }}{{ end }}</p>
+        <p class="summary">{{ .summary }}</p>
+        {{ if .equal }}<small>* Equal contribution</small>{{ end }}
+        <div class="paper-links">
+          <a href="{{ .url }}" aria-label="Paper for {{ .title }}">Paper <span aria-hidden="true">↗</span></a>
+          <a href="{{ .code }}" aria-label="Code for {{ .title }}">Code <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  {{ end }}
+</div>
+{{ if $showFigures }}
+  {{ with resources.Get "js/sketches.js" | minify | fingerprint }}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
+{{ end }}

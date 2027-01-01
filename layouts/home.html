@@ -1,0 +1,49 @@
+{{ define "main" }}
+<div class="academic home">
+  <header class="intro">
+    <h1>{{ site.Title }}</h1>
+    <canvas class="reward-landscape" width="900" height="592" role="img"
+            aria-label="An orange path climbs to the higher peak of a reward landscape."></canvas>
+    <div class="bio">
+      {{ .Content }}
+      <div class="contact">
+        {{ range .Params.emails }}
+          <a href="mailto:{{ . }}">{{ . }}</a>
+          <span aria-hidden="true">/</span>
+        {{ end }}
+        <a href="{{ .Params.github }}">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+  {{ with resources.Get "js/reward-landscape.js" | minify | fingerprint }}
+    <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
+
+  <section>
+    <h2>Recent News</h2>
+    <ul class="news">
+      {{ range sort .Params.news "month" "desc" }}
+        <li><time datetime="{{ .month }}">{{ time.Format "Jan 2006" (printf "%s-01" .month) }}</time>
+          <span>{{ .text | markdownify }}</span></li>
+      {{ end }}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Selected Publications</h2>
+    {{ partial "papers.html" . }}
+  </section>
+
+  <section>
+    <h2>Research Experience</h2>
+    <div class="entry-line">
+      <div><strong>The University of Hong Kong</strong><small>Online reinforcement learning with Lingkai Kong</small></div>
+      <span>Jul – Dec 2026</span>
+    </div>
+    <div class="entry-line">
+      <div><strong>Nanjing University</strong><small>Graph generation with Yuankai Luo</small></div>
+      <span>Jul 2025 – Jun 2026</span>
+    </div>
+  </section>
+</div>
+{{ end }}

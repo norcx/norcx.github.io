@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="academic">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ partial "papers.html" . }}
+</div>
+{{ end }}
