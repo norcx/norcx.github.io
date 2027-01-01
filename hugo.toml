@@ -16,3 +16,5 @@ author = 'norcx'
 [params]
   author = "Chunyu Luo"
   description = "Chunyu Luo expects to begin a PhD at HKU CDS in September 2027 under the supervision of Lingkai Kong."
+  [params.footer]
+    text = "[Privacy](/privacy/)"

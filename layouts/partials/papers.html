@@ -22,8 +22,8 @@
         <p class="summary">{{ .summary }}</p>
         {{ if .equal }}<small>* Equal contribution</small>{{ end }}
         <div class="paper-links">
-          <a href="{{ .url }}" aria-label="Paper for {{ .title }}">Paper <span aria-hidden="true">↗</span></a>
-          <a href="{{ .code }}" aria-label="Code for {{ .title }}">Code <span aria-hidden="true">↗</span></a>
+          <a href="{{ .url }}"{{ with .id }} data-s4u-event="{{ . }}-paper"{{ end }} aria-label="Paper for {{ .title }}">Paper <span aria-hidden="true">↗</span></a>
+          <a href="{{ .code }}"{{ with .id }} data-s4u-event="{{ . }}-code"{{ end }} aria-label="Code for {{ .title }}">Code <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </article>

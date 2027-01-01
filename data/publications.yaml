@@ -1,4 +1,5 @@
 - title: "Drift, Then Spread: Learning One-Step Generative Policies for Online Reinforcement Learning"
+  id: driftspread
   authors: [Chunyu Luo, Hongyu Zhao, Guangyi Ni, Yue Song, Lingkai Kong]
   venue: ICLR 2027
   url: https://arxiv.org/abs/2610.15662
@@ -8,6 +9,7 @@
   summary: "DriftSpread generates an action in one forward pass, balancing high reward with exploration."
 
 - title: "SimGFM: Simplifying Discrete Flow Matching for Graph Generation"
+  id: simgfm
   authors: [Chunyu Luo, Yuankai Luo, Xiao-Ming Wu, Lei Shi]
   venue: ICML 2026
   url: https://proceedings.mlr.press/v306/luo26s.html
