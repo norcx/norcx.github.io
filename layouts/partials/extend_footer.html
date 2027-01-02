@@ -1,5 +1,7 @@
 {{- if and hugo.IsProduction (not hugo.IsServer) (eq (urls.Parse site.BaseURL).Host "norcx.github.io") (ne .Kind "404") (ne .Layout "privacy") }}
 <div hidden>
-  <script src="https://www.stats4u.net/s4u.js" data-id="2828823421" data-style="980" data-private="true" async></script>
+  {{- with resources.Get "js/analytics.js" | minify }}
+  <script data-key="{{ site.Data.stats_owner.publicKey }}" data-counter="2828823421">{{ .Content | safeJS }}</script>
+  {{- end }}
 </div>
 {{- end }}
